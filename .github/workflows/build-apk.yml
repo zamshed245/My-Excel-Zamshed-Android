@@ -20,26 +20,29 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Build Web App
-        run: npm run build
+      - name: Install Project Dependencies
+        run: bun install --frozen-lockfile
 
       - name: Install Capacitor
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+        run: bun add @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Build Web App
+        run: bun run build
 
       - name: Create Android Project
         run: |
-          npx cap init "My Excel Zamshed" "com.zamshed.myexcel" --web-dir dist
-          npx cap add android
-          npx cap sync android
+          bunx cap init "My Excel Zamshed" "com.zamshed.myexcel" --web-dir dist
+          bunx cap add android
+          bunx cap sync android
 
       - name: Build Android APK
         run: |
