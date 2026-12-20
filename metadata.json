@@ -1,0 +1,6 @@
+{
+  "name": "My Excel Zamshed",
+  "description": "Offline-first professional spreadsheet editor with 115+ formulas, formatting, charts, pivot tables, data tools, and XLSX/CSV import and export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
